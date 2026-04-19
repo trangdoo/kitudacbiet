@@ -1,0 +1,99 @@
+// Prisma schema — MongoDB
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Character {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  char       String
+  name       String
+  category   String
+  tags       String[] @default([])
+  unicode    String
+  popularity Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@index([category])
+  @@index([popularity])
+}
+
+model FontMap {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  name    String @unique
+  mapping Json
+}
+
+model Post {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  title          String
+  slug           String   @unique
+  content        String
+  excerpt        String
+  thumbnail      String?
+  category       String
+  tags           String[] @default([])
+  seoTitle       String
+  seoDescription String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([category])
+}
+
+model AdSlot {
+  id          String         @id @default(auto()) @map("_id") @db.ObjectId
+  name        String         @unique
+  description String
+  placements  AdPlacement[]
+}
+
+model Ad {
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  title      String
+  type       String        // image | script | html
+  imageUrl   String?
+  link       String?
+  script     String?
+  html       String?
+  isActive   Boolean       @default(true)
+  startDate  DateTime?
+  endDate    DateTime?
+  priority   Int           @default(0)
+  createdAt  DateTime      @default(now())
+  placements AdPlacement[]
+  stats      AdStats?
+}
+
+model AdPlacement {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  adId   String @db.ObjectId
+  slotId String @db.ObjectId
+
+  ad   Ad     @relation(fields: [adId], references: [id], onDelete: Cascade)
+  slot AdSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  @@index([slotId])
+  @@index([adId])
+}
+
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  email        String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+}
+
+model AdStats {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  adId   String @unique @db.ObjectId
+  views  Int    @default(0)
+  clicks Int    @default(0)
+
+  ad Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+}
