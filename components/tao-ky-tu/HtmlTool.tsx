@@ -110,14 +110,14 @@ export function HtmlTool() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Controls */}
-        <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-white p-5 shadow-sm">
+        <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[color:var(--panel)] p-5 shadow-sm">
           <label className="flex flex-col gap-1.5 text-sm">
             <span className="font-medium text-[color:var(--text)]">Văn bản</span>
             <input
               type="text"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="h-10 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+              className="h-10 rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm text-[color:var(--text)] placeholder:text-[color:var(--muted)] outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
             />
           </label>
 
@@ -134,8 +134,8 @@ export function HtmlTool() {
                   className={cn(
                     "rounded-lg border px-3 py-2 text-xs font-semibold transition-all duration-200 active:scale-95",
                     preset.name === p.name
-                      ? "border-accent-500 bg-accent-50 text-accent-700"
-                      : "border-[color:var(--border)] bg-white text-[color:var(--muted)] hover:border-accent-500 hover:text-accent-600",
+                      ? "border-accent-500 bg-accent-500/20 text-accent-300"
+                      : "border-[color:var(--border)] bg-[color:var(--panel-alt)] text-[color:var(--text)] hover:border-accent-500 hover:text-accent-300",
                   )}
                 >
                   {p.name}
@@ -165,7 +165,7 @@ export function HtmlTool() {
               <select
                 value={weight}
                 onChange={(e) => setWeight(e.target.value)}
-                className="h-10 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                className="h-10 rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm text-[color:var(--text)] outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
               >
                 <option value="300">Light</option>
                 <option value="400">Regular</option>
@@ -180,7 +180,7 @@ export function HtmlTool() {
               <select
                 value={family}
                 onChange={(e) => setFamily(e.target.value)}
-                className="h-10 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                className="h-10 rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm text-[color:var(--text)] outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
               >
                 <option value="Inter, sans-serif">Inter</option>
                 <option value="Arial, sans-serif">Arial</option>
@@ -205,7 +205,7 @@ export function HtmlTool() {
             </span>
           </div>
 
-          <div className="rounded-2xl border border-[color:var(--border)] bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--panel)] p-4 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
               <TabBtn active={tab === "html"} onClick={() => setTab("html")}>HTML</TabBtn>
               <TabBtn active={tab === "css"} onClick={() => setTab("css")}>CSS</TabBtn>
@@ -250,7 +250,7 @@ function TabBtn({
         "h-8 rounded-md px-3 text-xs font-semibold transition-colors",
         active
           ? "bg-brand-600 text-white"
-          : "bg-slate-100 text-[color:var(--muted)] hover:bg-slate-200",
+          : "bg-[color:var(--panel-alt)] text-[color:var(--muted)] hover:bg-[color:var(--border)] hover:text-[color:var(--text)]",
       )}
     >
       {children}
@@ -275,13 +275,13 @@ function ColorInput({
           type="color"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-[color:var(--border)] bg-white"
+          className="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)]"
         />
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-10 w-full rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+          className="h-10 w-full rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm text-[color:var(--text)] placeholder:text-[color:var(--muted)] outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
         />
       </div>
     </label>
@@ -307,7 +307,7 @@ function RangeInput({
     <label className="flex flex-col gap-1.5 text-sm">
       <span className="flex items-center justify-between text-[color:var(--text)]">
         <span className="font-medium">{label}</span>
-        <span className="text-xs text-brand-600">
+        <span className="text-xs text-brand-300">
           {value}
           {unit}
         </span>

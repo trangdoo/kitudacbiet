@@ -30,7 +30,7 @@ export function StickyInputBar({ threshold = 420 }: Props) {
       )}
     >
       <div className="mx-auto w-full max-w-5xl px-3 sm:px-6">
-        <div className="relative rounded-2xl border-2 border-accent-400 bg-gradient-to-r from-white via-accent-50/60 to-white p-1.5 shadow-lg shadow-accent-500/20 backdrop-blur">
+        <div className="relative rounded-2xl border-2 border-accent-400/60 bg-gradient-to-r from-[color:var(--panel)] via-[color:var(--panel-alt)] to-[color:var(--panel)] p-1.5 shadow-lg shadow-accent-500/20 backdrop-blur">
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="hidden shrink-0 items-center gap-2 rounded-xl bg-gradient-to-br from-accent-500 to-accent-600 px-3 py-2 text-sm font-bold uppercase tracking-wider text-white shadow-sm sm:inline-flex">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -46,7 +46,7 @@ export function StickyInputBar({ threshold = 420 }: Props) {
               value={input}
               onChange={(e) => setInput(e.target.value.slice(0, 100))}
               placeholder="Nhập để cập nhật tất cả font..."
-              className="h-11 flex-1 rounded-xl border-2 border-transparent bg-white px-4 text-base font-medium text-[color:var(--text)] outline-none transition-all duration-200 placeholder:text-[color:var(--muted)] hover:border-accent-200 focus:border-accent-500 focus:shadow-inner focus:ring-2 focus:ring-accent-500/30"
+              className="h-11 flex-1 rounded-xl border-2 border-transparent bg-[#050817] px-4 text-base font-medium text-[color:var(--text)] outline-none transition-all duration-200 placeholder:text-[color:var(--muted)] hover:border-accent-400/40 focus:border-accent-500 focus:shadow-inner focus:ring-2 focus:ring-accent-500/30"
             />
             <button
               type="button"

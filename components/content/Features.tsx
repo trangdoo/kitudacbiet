@@ -8,18 +8,23 @@ export function Features({ items, className }: { items: Feature[]; className?: s
       {items.map((f, i) => (
         <div
           key={i}
-          className="group flex items-start gap-3 rounded-lg border border-[color:var(--border)] bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-accent-500 hover:shadow-md hover:shadow-accent-500/15"
+          className="card-dark group flex items-start gap-3 rounded-lg p-4 transition-all duration-300"
         >
-          <span className="text-xl shrink-0 transition-transform duration-300 group-hover:scale-110" aria-hidden>
-            {f.icon}
-          </span>
-          <div>
-            <div className="inline-block origin-left font-medium text-[color:var(--text)] transition-all duration-300 group-hover:scale-105 group-hover:text-accent-600">
-              {f.title}
+          <div className="relative z-[1] flex items-start gap-3">
+            <span
+              className="shrink-0 text-xl transition-transform duration-300 group-hover:scale-110"
+              aria-hidden
+            >
+              {f.icon}
+            </span>
+            <div>
+              <div className="inline-block origin-left font-medium text-white transition-all duration-300 group-hover:scale-105 group-hover:text-accent-400">
+                {f.title}
+              </div>
+              {f.description ? (
+                <div className="text-sm text-slate-400">{f.description}</div>
+              ) : null}
             </div>
-            {f.description ? (
-              <div className="text-sm text-[color:var(--muted)]">{f.description}</div>
-            ) : null}
           </div>
         </div>
       ))}

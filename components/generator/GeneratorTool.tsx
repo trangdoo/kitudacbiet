@@ -21,19 +21,21 @@ export function GeneratorTool({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[color:var(--border)] bg-white p-4 sm:p-6 space-y-5 shadow-sm">
-        <GeneratorInput />
-        {showFilter ? <FilterNav /> : null}
-        {showCount ? (
-          <div className="rounded-lg bg-brand-50 px-4 py-2 text-center text-sm">
-            <span className="font-semibold text-brand-700">
-              ✨ {TOTAL_FONT_COUNT} font
-            </span>{" "}
-            <span className="text-[color:var(--muted)]">
-              sẵn sàng — nhập để xem trực tiếp, copy một chạm.
-            </span>
-          </div>
-        ) : null}
+      <div className="card-dark rounded-2xl p-4 sm:p-6">
+        <div className="relative z-[1] space-y-5">
+          <GeneratorInput />
+          {showFilter ? <FilterNav /> : null}
+          {showCount ? (
+            <div className="rounded-lg border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-center text-sm">
+              <span className="font-semibold text-brand-300">
+                ✨ {TOTAL_FONT_COUNT} font
+              </span>{" "}
+              <span className="text-slate-400">
+                sẵn sàng — nhập để xem trực tiếp, copy một chạm.
+              </span>
+            </div>
+          ) : null}
+        </div>
       </div>
 
       <div className="space-y-8">

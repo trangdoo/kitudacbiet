@@ -16,7 +16,7 @@ export function TaoKyTuSidebar() {
 
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-2xl border border-[color:var(--border)] bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--panel)] p-3 shadow-sm">
         <div className="mb-2 px-2 pt-1 pb-2">
           <h2 className="text-sm font-bold uppercase tracking-wider text-[color:var(--muted)]">
             Tạo kí tự
@@ -32,8 +32,8 @@ export function TaoKyTuSidebar() {
                 className={cn(
                   "group flex items-start gap-3 rounded-lg border border-transparent px-3 py-2.5 transition-all duration-200",
                   active
-                    ? "border-accent-200 bg-accent-50 shadow-sm"
-                    : "hover:-translate-y-0.5 hover:border-accent-200 hover:bg-accent-50/50",
+                    ? "border-accent-500/40 bg-accent-500/15 shadow-sm"
+                    : "hover:-translate-y-0.5 hover:border-accent-500/30 hover:bg-accent-500/10",
                 )}
               >
                 <span
@@ -42,7 +42,7 @@ export function TaoKyTuSidebar() {
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-lg transition-colors",
                     active
                       ? "bg-accent-500 text-white"
-                      : "bg-slate-100 text-[color:var(--muted)] group-hover:bg-accent-500 group-hover:text-white",
+                      : "bg-[color:var(--panel-alt)] text-[color:var(--muted)] group-hover:bg-accent-500 group-hover:text-white",
                   )}
                 >
                   {it.icon}
@@ -52,8 +52,8 @@ export function TaoKyTuSidebar() {
                     className={cn(
                       "text-sm font-semibold transition-colors",
                       active
-                        ? "text-accent-700"
-                        : "text-[color:var(--text)] group-hover:text-accent-600",
+                        ? "text-accent-300"
+                        : "text-[color:var(--text)] group-hover:text-accent-300",
                     )}
                   >
                     {it.label}

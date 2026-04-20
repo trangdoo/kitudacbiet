@@ -252,15 +252,15 @@ export default function HomePage() {
         <section
           id="lien-he"
           data-scroll-spy="true"
-          className="relative scroll-mt-20 overflow-hidden rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-white via-[color:var(--panel)] to-accent-50/40 p-6 sm:p-10 shadow-sm"
+          className="relative scroll-mt-20 overflow-hidden rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-[color:var(--panel)] via-[color:var(--panel-alt)] to-[color:var(--panel)] p-6 sm:p-10 shadow-sm"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent-200/40 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent-500/20 blur-3xl"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-brand-200/40 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl"
           />
 
           <div className="relative grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -268,7 +268,7 @@ export default function HomePage() {
               action="mailto:hello@kitudacbiet.tv"
               method="post"
               encType="text/plain"
-              className="flex flex-col gap-4 rounded-2xl border border-[color:var(--border)] bg-white/80 p-5 shadow-sm backdrop-blur-sm sm:p-6"
+              className="flex flex-col gap-4 rounded-2xl border border-[color:var(--border)] bg-[color:var(--panel)]/80 p-5 shadow-sm backdrop-blur-sm sm:p-6"
             >
               <label className="group flex flex-col gap-1.5 text-sm">
                 <span className="font-medium text-[color:var(--text)] transition-colors group-focus-within:text-accent-600">
@@ -279,7 +279,7 @@ export default function HomePage() {
                   name="name"
                   required
                   placeholder="Nhập họ và tên"
-                  className="h-11 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm outline-none transition-all duration-200 hover:border-accent-300 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
+                  className="h-11 rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm text-[color:var(--text)] placeholder:text-[color:var(--muted)] outline-none transition-all duration-200 hover:border-accent-400/60 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
                 />
               </label>
               <label className="group flex flex-col gap-1.5 text-sm">
@@ -291,7 +291,7 @@ export default function HomePage() {
                   name="email"
                   required
                   placeholder="you@example.com"
-                  className="h-11 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm outline-none transition-all duration-200 hover:border-accent-300 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
+                  className="h-11 rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm text-[color:var(--text)] placeholder:text-[color:var(--muted)] outline-none transition-all duration-200 hover:border-accent-400/60 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
                 />
               </label>
               <label className="group flex flex-col gap-1.5 text-sm">
@@ -302,7 +302,7 @@ export default function HomePage() {
                   type="tel"
                   name="phone"
                   placeholder="0xxx xxx xxx"
-                  className="h-11 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm outline-none transition-all duration-200 hover:border-accent-300 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
+                  className="h-11 rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm text-[color:var(--text)] placeholder:text-[color:var(--muted)] outline-none transition-all duration-200 hover:border-accent-400/60 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
                 />
               </label>
               <label className="group flex flex-col gap-1.5 text-sm">
@@ -314,13 +314,13 @@ export default function HomePage() {
                   required
                   rows={5}
                   placeholder="Nhập nội dung tin nhắn..."
-                  className="rounded-lg border border-[color:var(--border)] bg-white px-3 py-2 text-sm outline-none transition-all duration-200 hover:border-accent-300 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
+                  className="rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 py-2 text-sm text-[color:var(--text)] placeholder:text-[color:var(--muted)] outline-none transition-all duration-200 hover:border-accent-400/60 focus:-translate-y-0.5 focus:border-accent-500 focus:shadow-md focus:shadow-accent-500/10 focus:ring-2 focus:ring-accent-500/20"
                 />
               </label>
               <div>
                 <button
                   type="submit"
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg border-2 border-transparent bg-gradient-to-r from-accent-500 to-accent-600 px-7 text-sm font-semibold uppercase tracking-wider text-white shadow-md shadow-accent-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500 hover:bg-white hover:bg-none hover:text-brand-600 hover:shadow-lg hover:shadow-brand-500/30 active:translate-y-0 active:scale-95"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg border-2 border-transparent bg-gradient-to-r from-accent-500 to-accent-600 px-7 text-sm font-semibold uppercase tracking-wider text-white shadow-md shadow-accent-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:from-brand-500 hover:to-brand-600 hover:text-white hover:shadow-lg hover:shadow-brand-500/30 active:translate-y-0 active:scale-95"
                 >
                   <span>Gửi tin nhắn</span>
                   <svg
@@ -365,11 +365,11 @@ export default function HomePage() {
                 {CONTACT_INFO.map((it) => (
                   <li
                     key={it.label}
-                    className="group flex items-center gap-3 rounded-xl border border-transparent bg-white/60 p-3 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-200 hover:bg-white hover:shadow-md hover:shadow-accent-500/10"
+                    className="group flex items-center gap-3 rounded-xl border border-transparent bg-[color:var(--panel-alt)]/70 p-3 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-500/40 hover:bg-[color:var(--panel-alt)] hover:shadow-md hover:shadow-accent-500/10"
                   >
                     <span
                       aria-hidden
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-50 to-accent-100 text-accent-600 ring-1 ring-accent-200 shadow-sm transition-all duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:from-accent-500 group-hover:to-accent-600 group-hover:text-white group-hover:ring-accent-500 group-hover:shadow-accent-500/40"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-500/20 to-accent-500/30 text-accent-400 ring-1 ring-accent-500/40 shadow-sm transition-all duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:from-accent-500 group-hover:to-accent-600 group-hover:text-white group-hover:ring-accent-500 group-hover:shadow-accent-500/40"
                     >
                       {it.icon}
                     </span>
@@ -377,7 +377,7 @@ export default function HomePage() {
                       <div className="text-sm font-semibold text-[color:var(--text)]">
                         {it.label}
                       </div>
-                      <div className="truncate text-sm text-[color:var(--muted)] transition-colors group-hover:text-accent-600">
+                      <div className="truncate text-sm text-[color:var(--muted)] transition-colors group-hover:text-accent-300">
                         {it.value}
                       </div>
                     </div>
@@ -398,7 +398,7 @@ export default function HomePage() {
                       aria-label={s.label}
                       target={s.href.startsWith("http") ? "_blank" : undefined}
                       rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-transparent bg-gradient-to-br from-accent-500 to-accent-600 text-white shadow-md shadow-accent-500/30 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500 hover:bg-white hover:bg-none hover:text-brand-600 hover:shadow-lg hover:shadow-brand-500/30 active:scale-95"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-transparent bg-gradient-to-br from-accent-500 to-accent-600 text-white shadow-md shadow-accent-500/30 transition-all duration-300 hover:-translate-y-1 hover:border-brand-400 hover:from-brand-500 hover:to-brand-600 hover:shadow-lg hover:shadow-brand-500/30 active:scale-95"
                     >
                       {s.icon}
                     </Link>

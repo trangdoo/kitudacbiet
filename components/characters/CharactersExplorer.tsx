@@ -74,7 +74,7 @@ export function CharactersExplorer() {
   return (
     <div className="space-y-6">
       {/* Selection box */}
-      <div className="sticky top-16 z-20 rounded-2xl border-2 border-accent-200 bg-gradient-to-br from-white to-accent-50/50 p-4 shadow-md shadow-accent-500/10 backdrop-blur-sm">
+      <div className="sticky top-16 z-20 rounded-2xl border-2 border-accent-500/40 bg-gradient-to-br from-[color:var(--panel)] to-[color:var(--panel-alt)] p-4 shadow-md shadow-accent-500/10 backdrop-blur-sm">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-500 text-white" aria-hidden>
@@ -92,14 +92,14 @@ export function CharactersExplorer() {
               </div>
             </div>
           </div>
-          <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-accent-100 px-2 text-xs font-semibold text-accent-700">
+          <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-accent-500/20 px-2 text-xs font-semibold text-accent-300">
             {selected.length}
           </span>
         </div>
 
         <div
           className={cn(
-            "min-h-[3rem] rounded-lg border border-dashed border-accent-200 bg-white p-2 transition-colors",
+            "min-h-[3rem] rounded-lg border border-dashed border-accent-500/40 bg-[#050817]/60 p-2 transition-colors",
             selected.length === 0 && "flex items-center justify-center",
           )}
         >
@@ -115,10 +115,10 @@ export function CharactersExplorer() {
                   type="button"
                   onClick={() => handleRemoveAt(i)}
                   title="Xoá khỏi kho"
-                  className="group inline-flex items-center gap-1 rounded-md border border-[color:var(--border)] bg-white px-2 py-1 text-base transition-all duration-200 hover:border-red-400 hover:bg-red-50 hover:text-red-600"
+                  className="group inline-flex items-center gap-1 rounded-md border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-2 py-1 text-base text-[color:var(--text)] transition-all duration-200 hover:border-red-400 hover:bg-red-500/20 hover:text-red-300"
                 >
                   <span>{ch}</span>
-                  <span aria-hidden className="text-xs text-[color:var(--muted)] opacity-0 transition-opacity group-hover:opacity-100 group-hover:text-red-500">
+                  <span aria-hidden className="text-xs text-[color:var(--muted)] opacity-0 transition-opacity group-hover:opacity-100 group-hover:text-red-400">
                     ✕
                   </span>
                 </button>
@@ -141,7 +141,7 @@ export function CharactersExplorer() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm font-medium text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400 hover:text-red-600 active:scale-95"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 text-sm font-medium text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400 hover:text-red-400 active:scale-95"
               >
                 Xoá hết
               </button>
@@ -232,11 +232,11 @@ function CategorySection({
     return (
       <section
         id={cat.id}
-        className="scroll-mt-24 rounded-xl border border-[color:var(--border)] bg-white p-5 shadow-sm"
+        className="scroll-mt-24 rounded-xl border border-[color:var(--border)] bg-[color:var(--panel)] p-5 shadow-sm"
       >
         <header className="mb-4 flex items-center justify-between gap-3">
           <h2 className="flex items-center gap-2 text-lg font-bold text-[color:var(--text)]">
-            <span className="text-accent-500" aria-hidden>
+            <span className="text-accent-400" aria-hidden>
               {cat.icon}
             </span>
             {cat.label}
@@ -250,9 +250,9 @@ function CategorySection({
           {cat.groups.map((g, gi) => (
             <div
               key={`${cat.id}-g-${gi}`}
-              className="flex flex-col gap-2 rounded-lg border border-[color:var(--border)]/70 bg-[color:var(--panel)] p-3 sm:flex-row sm:items-start sm:gap-3"
+              className="flex flex-col gap-2 rounded-lg border border-[color:var(--border)]/70 bg-[color:var(--panel-alt)] p-3 sm:flex-row sm:items-start sm:gap-3"
             >
-              <div className="w-20 shrink-0 pt-0.5 text-sm font-bold text-accent-600">
+              <div className="w-20 shrink-0 pt-0.5 text-sm font-bold text-accent-400">
                 {g.label}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -267,8 +267,8 @@ function CategorySection({
                     }}
                     title="Bấm để thêm vào kho • Chuột phải để copy nhanh"
                     className={cn(
-                      "inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-[color:var(--border)] bg-white px-2 text-base transition-all duration-200",
-                      "hover:-translate-y-0.5 hover:scale-110 hover:border-accent-500 hover:bg-accent-50 hover:text-accent-600 hover:shadow-sm",
+                      "inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-[color:var(--border)] bg-[#050817] px-2 text-base text-[color:var(--text)] transition-all duration-200",
+                      "hover:-translate-y-0.5 hover:scale-110 hover:border-accent-500 hover:bg-accent-500/20 hover:text-accent-300 hover:shadow-sm",
                       "active:scale-95",
                     )}
                   >
@@ -327,11 +327,11 @@ function CategorySection({
   return (
     <section
       id={cat.id}
-      className="scroll-mt-24 rounded-xl border border-[color:var(--border)] bg-white p-5 shadow-sm"
+      className="scroll-mt-24 rounded-xl border border-[color:var(--border)] bg-[color:var(--panel)] p-5 shadow-sm"
     >
       <header className="mb-4 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-bold text-[color:var(--text)]">
-          <span className="text-accent-500" aria-hidden>
+          <span className="text-accent-400" aria-hidden>
             {cat.icon}
           </span>
           {cat.label}
@@ -355,9 +355,9 @@ function CategorySection({
             title="Bấm để thêm vào kho • Chuột phải để copy nhanh"
             style={{ animationDelay: `${Math.min(i % BATCH_SIZE, 20) * 15}ms` }}
             className={cn(
-              "group flex aspect-square items-center justify-center rounded-lg border border-[color:var(--border)] bg-white text-xl transition-all duration-200",
+              "group flex aspect-square items-center justify-center rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] text-xl text-[color:var(--text)] transition-all duration-200",
               "animate-[fadeInUp_.35s_ease-out_both]",
-              "hover:-translate-y-0.5 hover:scale-110 hover:border-accent-500 hover:bg-accent-50 hover:text-accent-600 hover:shadow-md hover:shadow-accent-500/20",
+              "hover:-translate-y-0.5 hover:scale-110 hover:border-accent-500 hover:bg-accent-500/20 hover:text-accent-300 hover:shadow-md hover:shadow-accent-500/20",
               "active:scale-95",
             )}
           >
@@ -370,7 +370,7 @@ function CategorySection({
               <div
                 key={`skeleton-${i}`}
                 aria-hidden
-                className="aspect-square animate-pulse rounded-lg bg-gradient-to-br from-slate-100 via-slate-200 to-slate-100"
+                className="aspect-square animate-pulse rounded-lg bg-gradient-to-br from-[color:var(--panel-alt)] via-[color:var(--border)] to-[color:var(--panel-alt)]"
               />
             ))
           : null}
@@ -418,8 +418,8 @@ function CategoryPill({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95",
         active
-          ? "border-brand-600 bg-brand-600 text-white shadow-sm shadow-brand-600/30"
-          : "border-[color:var(--border)] bg-white text-[color:var(--muted)] hover:-translate-y-0.5 hover:border-accent-500 hover:text-accent-600 hover:shadow-sm",
+          ? "border-brand-500 bg-brand-600 text-white shadow-sm shadow-brand-600/30"
+          : "border-[color:var(--border)] bg-[color:var(--panel-alt)] text-[color:var(--text)] hover:-translate-y-0.5 hover:border-accent-500 hover:text-accent-300 hover:shadow-sm",
       )}
     >
       <span aria-hidden>{icon}</span>
@@ -428,7 +428,7 @@ function CategoryPill({
         <span
           className={cn(
             "ml-1 rounded-full px-1.5 py-px text-xs font-normal",
-            active ? "bg-white/20 text-white" : "bg-slate-100 text-[color:var(--muted)]",
+            active ? "bg-white/20 text-white" : "bg-[color:var(--panel)] text-[color:var(--muted)]",
           )}
         >
           {count}

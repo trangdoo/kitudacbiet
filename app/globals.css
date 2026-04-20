@@ -4,20 +4,21 @@
 
 :root {
   --bg: #ffffff;
-  --panel: #f8fafc;        /* slate-50 — subtle panel over white page */
-  --panel-alt: #eef6fd;    /* soft brand tint for highlighted panels */
-  --text: #0f172a;         /* slate-900 */
-  --muted: #64748b;        /* slate-500 */
-  --border: #e2e8f0;       /* slate-200 */
-  --border-strong: #cbd5e1;/* slate-300 */
+  --panel: #0a0e24;        /* deep navy panel (for cards) */
+  --panel-alt: #12193a;    /* slightly lifted navy */
+  --text: #f1f5ff;         /* near-white */
+  --muted: #7a86b5;        /* muted slate-blue */
+  --border: #1c2447;       /* navy border */
+  --border-strong: #2a3270;/* accent navy border */
 }
 
 html {
   scroll-behavior: smooth;
+  background: #030414;
 }
 
-html, body {
-  background: var(--bg);
+body {
+  background: transparent;
   color: var(--text);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -27,6 +28,58 @@ a { color: inherit; }
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(6px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Dark card with sweeping flash on hover */
+.card-dark {
+  position: relative;
+  background: #0a0e24;
+  border: 1px solid #1c2447;
+  color: #f1f5ff;
+  overflow: hidden;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.card-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg,
+    transparent 0%,
+    rgba(96, 165, 250, 0) 40%,
+    rgba(96, 165, 250, 0.35) 50%,
+    rgba(249, 115, 22, 0.25) 55%,
+    rgba(96, 165, 250, 0) 60%,
+    transparent 100%);
+  transform: translateX(-120%) skewX(-15deg);
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.card-dark::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.5), rgba(249, 115, 22, 0.45));
+  opacity: 0;
+  transition: opacity .35s ease;
+  z-index: -1;
+  filter: blur(14px);
+  pointer-events: none;
+}
+.card-dark:hover {
+  border-color: rgba(96, 165, 250, 0.55);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(96, 165, 250, 0.35),
+    0 12px 40px -10px rgba(96, 165, 250, 0.35),
+    0 0 24px rgba(249, 115, 22, 0.2);
+}
+.card-dark:hover::before {
+  transform: translateX(120%) skewX(-15deg);
+}
+.card-dark:hover::after {
+  opacity: 0.75;
 }
 
 .blog-content h2 {

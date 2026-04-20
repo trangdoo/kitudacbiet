@@ -23,21 +23,21 @@ export function FontCard({ fontKey, placeholder = "Tên của bạn" }: Props) {
   if (!def) return null;
 
   return (
-    <div className="group flex flex-col rounded-xl border border-[color:var(--border)] bg-white p-3 shadow-sm transition-colors hover:border-brand-500">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="truncate text-xs font-medium text-[color:var(--muted)]" title={def.label}>
+    <div className="card-dark group flex flex-col rounded-xl p-3">
+      <div className="relative z-[1] mb-2 flex items-center justify-between gap-2">
+        <span className="truncate text-xs font-medium text-slate-400" title={def.label}>
           {def.label}
         </span>
         <button
           type="button"
           onClick={() => copy(value, `Đã copy "${def.label}"`)}
-          className="inline-flex h-7 shrink-0 items-center rounded-full bg-brand-600 px-3 text-xs font-medium text-white hover:bg-brand-700 transition-colors"
+          className="inline-flex h-7 shrink-0 items-center rounded-full bg-brand-600 px-3 text-xs font-semibold text-white shadow shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-500 hover:shadow-md active:scale-95"
         >
           Copy
         </button>
       </div>
       <div
-        className="flex min-h-[60px] items-center rounded-md bg-slate-50 px-3 py-2 text-base text-[color:var(--text)] break-words"
+        className="relative z-[1] flex min-h-[60px] items-center rounded-md border border-white/5 bg-[#050817]/60 px-3 py-2 text-base text-white break-words"
         title={value}
       >
         <span className="line-clamp-3 w-full">{value}</span>

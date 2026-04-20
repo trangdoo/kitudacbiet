@@ -47,7 +47,7 @@ export function TextTool({
         </p>
       </header>
 
-      <div className="rounded-2xl border border-[color:var(--border)] bg-white p-4 shadow-sm sm:p-5">
+      <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--panel)] p-4 shadow-sm sm:p-5">
         <label className="flex flex-col gap-2">
           <span className="text-sm font-medium text-[color:var(--text)]">
             Văn bản của bạn
@@ -57,7 +57,7 @@ export function TextTool({
             onChange={(e) => setInput(e.target.value)}
             placeholder={placeholder}
             rows={3}
-            className="w-full rounded-lg border border-[color:var(--border)] bg-white px-3 py-2 text-base outline-none transition-all duration-200 hover:border-brand-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+            className="w-full rounded-lg border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 py-2 text-base text-[color:var(--text)] placeholder:text-[color:var(--muted)] outline-none transition-all duration-200 hover:border-brand-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
           />
         </label>
       </div>
@@ -68,13 +68,13 @@ export function TextTool({
           return (
             <div
               key={f.key}
-              className="group flex flex-col gap-2 rounded-xl border border-[color:var(--border)] bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-500 hover:shadow-md sm:flex-row sm:items-center sm:gap-4"
+              className="card-dark group flex flex-col gap-2 rounded-xl p-4 sm:flex-row sm:items-center sm:gap-4"
             >
-              <div className="flex-1 min-w-0">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[color:var(--muted)] transition-colors group-hover:text-accent-600">
+              <div className="relative z-[1] flex-1 min-w-0">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 transition-colors group-hover:text-accent-400">
                   {f.label}
                 </div>
-                <div className="mt-1 break-words text-lg text-[color:var(--text)]">
+                <div className="mt-1 break-words text-lg text-white">
                   {output || <span className="text-[color:var(--muted)]">—</span>}
                 </div>
               </div>
@@ -82,8 +82,8 @@ export function TextTool({
                 type="button"
                 onClick={() => handleCopy(output, f.label)}
                 className={cn(
-                  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border-2 border-transparent bg-accent-500 px-4 text-sm font-semibold text-white shadow-sm transition-all duration-200",
-                  "hover:-translate-y-0.5 hover:border-brand-500 hover:bg-white hover:text-brand-600 hover:shadow-md active:scale-95",
+                  "relative z-[1] inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border-2 border-transparent bg-accent-500 px-4 text-sm font-semibold text-white shadow-sm transition-all duration-200",
+                  "hover:-translate-y-0.5 hover:border-accent-300 hover:bg-accent-600 hover:shadow-md active:scale-95",
                 )}
               >
                 <svg

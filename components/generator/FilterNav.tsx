@@ -12,7 +12,7 @@ export function FilterNav() {
           <Link
             key={c.id}
             href={`#section-${c.id}`}
-            className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border)] bg-white px-3 py-1.5 text-xs font-medium text-[color:var(--text)] transition-colors hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700"
+            className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border)] bg-[color:var(--panel-alt)] px-3 py-1.5 text-xs font-medium text-[color:var(--text)] transition-colors hover:border-brand-500 hover:bg-brand-500/15 hover:text-brand-300"
           >
             <span aria-hidden>{c.emoji}</span>
             <span>{c.label}</span>

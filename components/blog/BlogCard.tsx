@@ -23,8 +23,7 @@ export function BlogCard({ post, className }: { post: BlogCardPost; className?: 
   return (
     <article
       className={cn(
-        "group flex flex-col rounded-2xl border border-[color:var(--border)] bg-white shadow-sm transition-all duration-300",
-        "hover:-translate-y-1 hover:border-accent-300 hover:shadow-lg hover:shadow-accent-500/15",
+        "card-dark group flex flex-col rounded-2xl transition-all duration-300",
         className,
       )}
     >
@@ -55,26 +54,26 @@ export function BlogCard({ post, className }: { post: BlogCardPost; className?: 
 
         <Link
           href={`/blog?category=${encodeURIComponent(post.category)}`}
-          className="text-xs font-semibold uppercase tracking-wider text-accent-600 transition-colors hover:text-accent-700"
+          className="relative z-[1] text-xs font-semibold uppercase tracking-wider text-accent-400 transition-colors hover:text-accent-300"
         >
           {post.category}
         </Link>
 
         <Link
           href={`/blog/${post.slug}`}
-          className="block text-lg font-bold uppercase leading-snug text-[color:var(--text)] transition-colors group-hover:text-accent-600 sm:text-xl"
+          className="relative z-[1] block text-lg font-bold uppercase leading-snug text-white transition-colors group-hover:text-accent-400 sm:text-xl"
         >
           {post.title}
         </Link>
 
-        <p className="line-clamp-3 text-sm leading-relaxed text-[color:var(--muted)]">
+        <p className="relative z-[1] line-clamp-3 text-sm leading-relaxed text-slate-400">
           {post.excerpt}
         </p>
 
-        <div className="mt-auto pt-2">
+        <div className="relative z-[1] mt-auto pt-2">
           <Link
             href={`/blog/${post.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 transition-all duration-200 hover:gap-2.5 hover:text-accent-700"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-400 transition-all duration-200 hover:gap-2.5 hover:text-accent-300"
           >
             Chi Tiết
             <svg
