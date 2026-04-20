@@ -19,7 +19,7 @@ export function Section({ title, subtitle, id, className, children }: Props) {
     >
       {title ? (
         <header className="mb-5 space-y-1">
-          <h2 className="inline-block border-b-2 border-brand-500 pb-1 text-xl sm:text-2xl font-bold text-[color:var(--text)]">
+          <h2 className="group inline-block origin-left cursor-default border-b-2 border-brand-500 pb-1 text-xl sm:text-2xl font-bold text-[color:var(--text)] transition-all duration-300 hover:scale-105 hover:border-accent-500 hover:text-accent-600">
             {title}
           </h2>
           {subtitle ? (

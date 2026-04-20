@@ -19,19 +19,34 @@ function FaqRow({ item }: { item: FaqItem }) {
   const [open, setOpen] = useState(false);
   const expanded: "true" | "false" = open ? "true" : "false";
   return (
-    <div className="rounded-lg border border-[color:var(--border)] bg-white">
+    <div
+      className={cn(
+        "group rounded-lg border border-[color:var(--border)] bg-white transition-all duration-300",
+        "hover:-translate-y-0.5 hover:scale-[1.01] hover:border-accent-500 hover:shadow-md hover:shadow-accent-500/10",
+        open && "border-accent-400 shadow-md shadow-accent-500/10"
+      )}
+    >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[color:var(--text)]"
+        className={cn(
+          "flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-200 active:scale-[0.99]",
+          open
+            ? "text-accent-600"
+            : "text-[color:var(--text)] group-hover:text-accent-600"
+        )}
       >
-        <span className="font-medium">{item.q}</span>
+        <span className="inline-block origin-left font-medium transition-all duration-300 group-hover:scale-105 group-hover:text-accent-600">
+          {item.q}
+        </span>
         <span
           aria-hidden
           className={cn(
-            "text-brand-600 transition-transform",
-            open && "rotate-180"
+            "transition-all duration-300",
+            open
+              ? "rotate-180 text-accent-600"
+              : "text-brand-600 group-hover:text-accent-600"
           )}
         >
           ▾

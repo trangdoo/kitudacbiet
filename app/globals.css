@@ -12,6 +12,10 @@
   --border-strong: #cbd5e1;/* slate-300 */
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
   background: var(--bg);
   color: var(--text);

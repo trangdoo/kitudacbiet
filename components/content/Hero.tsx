@@ -10,10 +10,8 @@ type Props = {
 export function Hero({ title, subtitle, actions, className }: Props) {
   return (
     <section className={cn("text-center space-y-3 sm:space-y-4", className)}>
-      <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
-        <span className="bg-gradient-to-r from-brand-500 to-accent-500 bg-clip-text text-transparent">
-          {title}
-        </span>
+      <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1e5fa8]">
+        {title}
       </h1>
       {subtitle ? (
         <p className="mx-auto max-w-2xl text-sm sm:text-base text-[color:var(--muted)]">
