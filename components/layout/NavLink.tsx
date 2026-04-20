@@ -83,16 +83,14 @@ export function NavLink({
     );
   }
 
-  // underline (default) — desktop top nav
+  // underline (default) — desktop top nav (on orange header)
   return (
     <Link
       href={href}
       onClick={onClick}
       className={cn(
         "group relative px-2 py-2 text-sm transition-colors duration-200 active:scale-95",
-        active
-          ? "text-brand-700"
-          : "text-[color:var(--muted)] hover:text-brand-600",
+        active ? "text-white" : "text-white/80 hover:text-white",
         className
       )}
     >
@@ -100,10 +98,10 @@ export function NavLink({
       <span
         aria-hidden
         className={cn(
-          "absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full transition-all duration-300 ease-out",
+          "absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-white transition-all duration-300 ease-out",
           active
-            ? "scale-x-100 bg-gradient-to-r from-brand-500 to-accent-500 opacity-100"
-            : "scale-x-0 bg-brand-500 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
+            ? "scale-x-100 opacity-100"
+            : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
         )}
       />
     </Link>

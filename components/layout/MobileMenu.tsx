@@ -68,22 +68,38 @@ export function MobileMenu() {
       >
         <nav className="flex flex-col gap-1 p-4">
           {PUBLIC_NAV.map((item) => (
-            <NavLink
-              key={item.href}
-              href={item.href}
-              exact={item.exact}
-              variant="block"
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </NavLink>
+            <div key={item.href}>
+              <NavLink
+                href={item.href}
+                exact={item.exact}
+                variant="block"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+              {item.children ? (
+                <div className="ml-4 border-l border-[color:var(--border)] pl-2">
+                  {item.children.map((child) => (
+                    <NavLink
+                      key={child.href}
+                      href={child.href}
+                      variant="block"
+                      onClick={() => setOpen(false)}
+                      className="text-sm"
+                    >
+                      {child.label}
+                    </NavLink>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           ))}
           <Link
-            href="/generate"
+            href="/#generator"
             onClick={() => setOpen(false)}
             className="mt-2 inline-flex h-10 items-center justify-center rounded-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700"
           >
-            ✦ Thử Generator
+            ✦ Thử ngay
           </Link>
         </nav>
       </div>

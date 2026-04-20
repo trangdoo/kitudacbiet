@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "./Container";
 import { NavLink } from "./NavLink";
+import { NavDropdown } from "./NavDropdown";
 import { LogoMark } from "./LogoMark";
 import { MobileMenu } from "./MobileMenu";
 import { PUBLIC_NAV } from "./navItems";
@@ -82,36 +82,32 @@ export function Header() {
     <ActiveSectionContext.Provider value={activeSection}>
       <header
         className={cn(
-          "sticky top-0 z-40 border-b border-[color:var(--border)] bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70",
+          "sticky top-0 z-40 border-b border-accent-600/30 bg-accent-500 text-white shadow-md shadow-accent-500/20",
           "transition-transform duration-300 ease-in-out",
           hidden ? "-translate-y-full" : "translate-y-0"
         )}
       >
-        <Container className="flex h-16 items-center justify-between gap-4">
+        <Container className="flex h-20 items-center justify-between gap-4">
           <LogoMark size="lg" />
 
-          <nav className="hidden md:flex flex-1 items-center justify-center gap-8 lg:gap-12">
-            {PUBLIC_NAV.map((item) => (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                exact={item.exact}
-                className="text-base font-medium"
-              >
-                {item.label}
-              </NavLink>
-            ))}
+          <nav className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-10">
+            {PUBLIC_NAV.map((item) =>
+              item.children ? (
+                <NavDropdown key={item.href} item={item} />
+              ) : (
+                <NavLink
+                  key={item.href}
+                  href={item.href}
+                  exact={item.exact}
+                  className="text-base font-medium"
+                >
+                  {item.label}
+                </NavLink>
+              ),
+            )}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Link
-              href="/generate"
-              className="hidden md:inline-flex h-10 items-center justify-center rounded-lg bg-brand-600 px-4 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-brand-700 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
-            >
-              ✦ Thử ngay
-            </Link>
-            <MobileMenu />
-          </div>
+          <MobileMenu />
         </Container>
       </header>
     </ActiveSectionContext.Provider>

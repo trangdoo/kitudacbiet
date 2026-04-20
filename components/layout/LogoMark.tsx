@@ -9,34 +9,37 @@ type Props = {
 };
 
 const SIZES = {
-  sm: { avatar: "h-7 w-7 text-base", text: "text-sm" },
-  md: { avatar: "h-10 w-10 text-xl", text: "text-lg" },
-  lg: { avatar: "h-12 w-12 text-2xl", text: "text-xl" },
+  sm: { avatar: "h-10 w-10", text: "text-base" },
+  md: { avatar: "h-14 w-14", text: "text-xl" },
+  lg: { avatar: "h-16 w-16", text: "text-2xl" },
 };
+
+const DEFAULT_LOGO = "/assets/logo.png";
 
 export function LogoMark({ href = "/", size = "md", avatarSrc, className }: Props) {
   const s = SIZES[size];
+  const src = avatarSrc ?? DEFAULT_LOGO;
   const inner = (
     <span className={cn("group flex items-center gap-2.5 font-bold", className)}>
       <span
         aria-hidden
         className={cn(
           s.avatar,
-          "inline-flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-sm ring-1 ring-black/5",
-          "transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-[8deg] group-hover:shadow-md"
+          "inline-flex shrink-0 items-center justify-center overflow-hidden",
+          "transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-[6deg]",
         )}
       >
-        {avatarSrc ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={avatarSrc} alt="Logo" className="h-full w-full object-cover" />
-        ) : (
-          <span className="leading-none"></span>
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt="kitudacbiet.tv"
+          className="h-full w-full object-contain"
+        />
       </span>
       <span
         className={cn(
           s.text,
-          "text-inherit transition-opacity duration-300 group-hover:opacity-80"
+          "text-inherit transition-opacity duration-300 group-hover:opacity-80",
         )}
       >
         kitudacbiet.tv

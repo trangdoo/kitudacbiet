@@ -23,29 +23,56 @@ export function StickyInputBar({ threshold = 420 }: Props) {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 top-14 z-30 border-b border-[color:var(--border)] bg-white/95 shadow-sm backdrop-blur transition-all",
+        "fixed inset-x-0 top-20 z-30 transition-all duration-300",
         visible
           ? "translate-y-0 opacity-100"
-          : "pointer-events-none -translate-y-2 opacity-0"
+          : "pointer-events-none -translate-y-4 opacity-0",
       )}
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 py-2 sm:px-6">
-        <span className="hidden shrink-0 text-sm font-semibold text-brand-600 sm:inline">
-          ✦ Sửa:
-        </span>
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value.slice(0, 100))}
-          placeholder="Nhập để cập nhật tất cả font..."
-          className="h-9 flex-1 rounded-lg border border-[color:var(--border)] bg-white px-3 text-sm text-[color:var(--text)] placeholder:text-[color:var(--muted)] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-        />
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="inline-flex h-9 shrink-0 items-center rounded-lg bg-brand-600 px-3 text-xs font-medium text-white hover:bg-brand-700"
-        >
-          ↑ Lên đầu
-        </button>
+      <div className="mx-auto w-full max-w-5xl px-3 sm:px-6">
+        <div className="relative rounded-2xl border-2 border-accent-400 bg-gradient-to-r from-white via-accent-50/60 to-white p-1.5 shadow-lg shadow-accent-500/20 backdrop-blur">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="hidden shrink-0 items-center gap-2 rounded-xl bg-gradient-to-br from-accent-500 to-accent-600 px-3 py-2 text-sm font-bold uppercase tracking-wider text-white shadow-sm sm:inline-flex">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/logo.png"
+                alt=""
+                aria-hidden
+                className="h-5 w-5 object-contain"
+              />
+              Sửa nhanh
+            </span>
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value.slice(0, 100))}
+              placeholder="Nhập để cập nhật tất cả font..."
+              className="h-11 flex-1 rounded-xl border-2 border-transparent bg-white px-4 text-base font-medium text-[color:var(--text)] outline-none transition-all duration-200 placeholder:text-[color:var(--muted)] hover:border-accent-200 focus:border-accent-500 focus:shadow-inner focus:ring-2 focus:ring-accent-500/30"
+            />
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 px-4 text-sm font-semibold text-white shadow-md shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/40 active:scale-95 sm:px-5"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+                aria-hidden
+              >
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+              <span className="hidden sm:inline">Lên đầu</span>
+            </button>
+          </div>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-1 left-6 h-2 w-16 rounded-full bg-gradient-to-r from-accent-400 to-accent-500 blur-sm"
+          />
+        </div>
       </div>
     </div>
   );

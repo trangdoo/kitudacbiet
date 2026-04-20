@@ -13,7 +13,7 @@ import { StickyInputBar } from "@/components/generator/StickyInputBar";
 
 const TOOLS: Tool[] = [
   {
-    href: "/generate",
+    href: "/#generator",
     icon: "✨",
     title: "Tạo tên game",
     description: "Biến tên của bạn thành nickname chất với hàng chục template ngầu.",
@@ -201,14 +201,14 @@ export default function HomePage() {
           <div className="grid gap-6 sm:grid-cols-2 text-sm leading-relaxed text-[color:var(--muted)]">
             <p>
               Chúng tôi tin rằng mỗi cái tên đều có thể trở nên{" "}
-              <strong className="text-white">độc đáo và dễ nhớ</strong>. Kitudacbiet
+              <strong className="text-brand-700">độc đáo và dễ nhớ</strong>. Kitudacbiet
               được xây dựng để game thủ Việt, creator và bất kỳ ai dùng MXH có thể
               tạo nickname đẹp trong vài giây — không cần app, không cần đăng ký,
               không cần kiến thức Unicode.
             </p>
             <p>
               Chúng tôi cam kết giữ sản phẩm{" "}
-              <strong className="text-white">miễn phí, nhanh và sạch</strong>:
+              <strong className="text-brand-700">miễn phí, nhanh và sạch</strong>:
               không popup, không quảng cáo chen ngang trải nghiệm, không lưu trữ
               dữ liệu cá nhân. Toàn bộ transform chạy ngay trên trình duyệt của bạn.
             </p>
@@ -229,17 +229,17 @@ export default function HomePage() {
         <Section id="how-to-use" title="Hướng dẫn sử dụng">
           <ol className="list-decimal space-y-2 pl-5 text-sm text-[color:var(--muted)] leading-relaxed">
             <li>
-              <strong className="text-white">Nhập tên</strong> vào ô bên trên.
+              <strong className="text-brand-700">Nhập tên</strong> vào ô bên trên.
             </li>
             <li>
-              <strong className="text-white">Xem trực tiếp</strong> các biến thể font
+              <strong className="text-brand-700">Xem trực tiếp</strong> các biến thể font
               — mỗi card hiển thị một phong cách khác nhau.
             </li>
             <li>
-              Nhấn <strong className="text-white">Copy</strong> ở font bạn thích.
+              Nhấn <strong className="text-brand-700">Copy</strong> ở font bạn thích.
             </li>
             <li>
-              <strong className="text-white">Dán</strong> vào game, Facebook, Zalo,
+              <strong className="text-brand-700">Dán</strong> vào game, Facebook, Zalo,
               Instagram, Discord…
             </li>
           </ol>

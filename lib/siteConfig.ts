@@ -38,8 +38,9 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Liên kết nhanh",
     links: [
       { href: "/", label: "Trang chủ" },
-      { href: "/generate", label: "Tạo tên game" },
+      { href: "/#generator", label: "Tạo tên game" },
       { href: "/characters", label: "Ký tự đặc biệt" },
+      { href: "/tao-ky-tu/chu-kieu", label: "Công cụ tạo chữ" },
       { href: "/blog", label: "Blog & Mẹo" },
     ],
   },
